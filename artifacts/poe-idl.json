@@ -3,38 +3,103 @@
   "name": "poe",
   "instructions": [
     {
-      "name": "store",
+      "name": "claim",
       "accounts": [
         {
-          "name": "target_account",
+          "name": "proof_account",
           "writable": true,
-          "signer": true,
-          "init": true
-        }
-      ],
-      "args": [
+          "signer": false,
+          "init": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "arg",
+                "path": "hash"
+              }
+            ]
+          }
+        },
         {
-          "name": "value",
-          "type": "u64"
-        }
-      ]
-    },
-    {
-      "name": "update",
-      "accounts": [
-        {
-          "name": "target_account",
-          "writable": true,
+          "name": "claimer_account",
+          "writable": false,
           "signer": true,
           "init": false
         }
       ],
       "args": [
         {
-          "name": "value",
-          "type": "u64"
+          "name": "hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
         }
       ]
+    },
+    {
+      "name": "revoke",
+      "accounts": [
+        {
+          "name": "proof_account",
+          "writable": true,
+          "signer": false,
+          "init": false,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "arg",
+                "path": "hash"
+              }
+            ]
+          }
+        },
+        {
+          "name": "claimer_account",
+          "writable": false,
+          "signer": true,
+          "init": false
+        }
+      ],
+      "args": [
+        {
+          "name": "hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "PoeProof",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "owner",
+            "type": "account_id"
+          },
+          {
+            "name": "revoked",
+            "type": "bool"
+          }
+        ]
+      }
     }
   ],
   "instruction_type": "poe_core::Instruction"

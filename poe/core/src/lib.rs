@@ -1,46 +1,53 @@
-//! This crate contains core data structures and utilities for the PoE Program.
+//! Core data structures for the PoE (Proof of Existence) Program.
 
 use borsh::{BorshDeserialize, BorshSerialize};
-use nssa_core::account::Data;
+use nssa_core::account::{AccountId, Data};
 use serde::{Deserialize, Serialize};
 
 /// PoE Program Instruction.
 #[derive(Serialize, Deserialize)]
 pub enum Instruction {
-    /// Store a number in a fresh target account, taking ownership of it.
+    /// Claim a proof of existence for a given file hash.
     ///
     /// Required accounts:
-    /// - Target account (uninitialized, authorized).
-    Store { value: u64 },
+    /// - Proof account (PDA seeded by `hash`, uninitialized).
+    /// - Claimer account (authorized).
+    Claim { hash: [u8; 32] },
 
-    /// Update the number stored in an existing target account.
+    /// Revoke a previously-claimed proof. Only the original claimer can revoke.
     ///
     /// Required accounts:
-    /// - Target account (initialized, owned by this program, authorized).
-    Update { value: u64 },
+    /// - Proof account (PDA seeded by `hash`, initialized, owned by this program).
+    /// - Claimer account (authorized; must match the recorded owner).
+    Revoke { hash: [u8; 32] },
 }
 
-/// On-chain record holding a single number.
+/// On-chain record for a claimed proof of existence.
 #[derive(Debug, PartialEq, Eq, Serialize, Deserialize, BorshSerialize, BorshDeserialize)]
-pub struct PoeRecord {
-    pub value: u64,
+pub struct PoeProof {
+    /// The file hash this proof attests to.
+    pub hash: [u8; 32],
+    /// The account that claimed this proof.
+    pub owner: AccountId,
+    /// True once the owner has revoked the claim.
+    pub revoked: bool,
 }
 
-impl TryFrom<&Data> for PoeRecord {
+impl TryFrom<&Data> for PoeProof {
     type Error = std::io::Error;
 
     fn try_from(data: &Data) -> Result<Self, Self::Error> {
-        PoeRecord::try_from_slice(data.as_ref())
+        PoeProof::try_from_slice(data.as_ref())
     }
 }
 
-impl From<&PoeRecord> for Data {
-    fn from(record: &PoeRecord) -> Self {
-        let mut data = Vec::with_capacity(std::mem::size_of_val(record));
+impl From<&PoeProof> for Data {
+    fn from(proof: &PoeProof) -> Self {
+        let mut data = Vec::with_capacity(std::mem::size_of_val(proof));
 
-        BorshSerialize::serialize(record, &mut data)
+        BorshSerialize::serialize(proof, &mut data)
             .expect("Serialization to Vec should not fail");
 
-        Data::try_from(data).expect("PoE record encoded data should fit into Data")
+        Data::try_from(data).expect("PoE proof encoded data should fit into Data")
     }
 }
