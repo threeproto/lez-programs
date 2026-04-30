@@ -1,0 +1,147 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.25s
+     Running `target/debug/idl-gen /Users/kaichaosun/github/status/lez-programs/contacts/methods/guest/src/bin/contacts.rs`
+{
+  "version": "0.1.0",
+  "name": "contacts",
+  "instructions": [
+    {
+      "name": "register",
+      "accounts": [
+        {
+          "name": "contact_account",
+          "writable": true,
+          "signer": false,
+          "init": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "user.id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "user_account",
+          "writable": false,
+          "signer": true,
+          "init": false
+        }
+      ],
+      "args": [
+        {
+          "name": "signing_pubkey",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "add_installation",
+      "accounts": [
+        {
+          "name": "contact_account",
+          "writable": true,
+          "signer": false,
+          "init": false,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "user.id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "user_account",
+          "writable": false,
+          "signer": true,
+          "init": false
+        }
+      ],
+      "args": [
+        {
+          "name": "installation",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "revoke_installation",
+      "accounts": [
+        {
+          "name": "contact_account",
+          "writable": true,
+          "signer": false,
+          "init": false,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "user.id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "user_account",
+          "writable": false,
+          "signer": true,
+          "init": false
+        }
+      ],
+      "args": [
+        {
+          "name": "installation",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "ContactRecord",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "signing_pubkey",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "installations",
+            "type": {
+              "vec": {
+                "array": [
+                  "u8",
+                  32
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "instruction_type": "contacts_core::Instruction"
+}
