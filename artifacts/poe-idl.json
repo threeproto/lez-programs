@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "name": "poe",
+  "instructions": [
+    {
+      "name": "store",
+      "accounts": [
+        {
+          "name": "target_account",
+          "writable": true,
+          "signer": true,
+          "init": true
+        }
+      ],
+      "args": [
+        {
+          "name": "value",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "instruction_type": "poe_core::Instruction"
+}

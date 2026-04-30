@@ -11,9 +11,13 @@ mod poe {
     use super::*;
 
     /// Store a number in the target account.
-    /// The target account must be authorized.
+    /// The target account must be uninitialized and authorized; this
+    /// instruction takes ownership of it on behalf of the poe program.
     #[instruction]
-    pub fn store(target_account: AccountWithMetadata, value: u64) -> SpelResult {
+    pub fn store(
+        #[account(init, signer)] target_account: AccountWithMetadata,
+        value: u64,
+    ) -> SpelResult {
         Ok(SpelOutput::states_only(poe_program::store::store(
             target_account,
             value,
