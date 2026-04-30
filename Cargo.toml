@@ -9,6 +9,9 @@ members = [
     "ata/core",
     "ata",
     "ata/methods",
+    "poe/core",
+    "poe",
+    "poe/methods",
     "integration_tests",
     "tools/idl-gen",
 ]
@@ -16,6 +19,7 @@ exclude = [
     "token/methods/guest",
     "amm/methods/guest",
     "ata/methods/guest",
+    "poe/methods/guest",
 ]
 resolver = "2"
 
@@ -28,6 +32,8 @@ amm_core = { path = "amm/core" }
 amm_program = { path = "amm" }
 ata_core = { path = "ata/core" }
 ata_program = { path = "ata" }
+poe_core = { path = "poe/core" }
+poe_program = { path = "poe" }
 serde = { version = "1.0", features = ["derive"] }
 borsh = { version = "1.0", features = ["derive"] }
 risc0-zkvm = { version = "=3.0.5" }

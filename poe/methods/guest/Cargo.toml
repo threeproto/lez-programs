@@ -1,0 +1,19 @@
+[package]
+name = "poe-guest"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[[bin]]
+name = "poe"
+path = "src/bin/poe.rs"
+
+[dependencies]
+spel-framework = { git = "https://github.com/logos-co/spel.git", tag = "v0.2.0-rc.2", package = "spel-framework" }
+nssa_core = { git = "https://github.com/logos-blockchain/logos-execution-zone.git", tag = "v0.2.0-rc1" }
+risc0-zkvm = { version = "=3.0.5", default-features = false }
+poe_core = { path = "../../core" }
+poe_program = { path = "../..", package = "poe_program" }
+serde = { version = "1.0", features = ["derive"] }
+borsh = "1.5"
