@@ -7,11 +7,17 @@ use serde::{Deserialize, Serialize};
 /// PoE Program Instruction.
 #[derive(Serialize, Deserialize)]
 pub enum Instruction {
-    /// Store a number in the target account.
+    /// Store a number in a fresh target account, taking ownership of it.
     ///
     /// Required accounts:
-    /// - Target account (authorized).
+    /// - Target account (uninitialized, authorized).
     Store { value: u64 },
+
+    /// Update the number stored in an existing target account.
+    ///
+    /// Required accounts:
+    /// - Target account (initialized, owned by this program, authorized).
+    Update { value: u64 },
 }
 
 /// On-chain record holding a single number.

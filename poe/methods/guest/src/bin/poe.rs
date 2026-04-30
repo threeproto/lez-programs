@@ -23,4 +23,18 @@ mod poe {
             value,
         )))
     }
+
+    /// Update the number stored in an existing target account.
+    /// The target account must already be owned by the poe program
+    /// and authorized by the caller for this transaction.
+    #[instruction]
+    pub fn update(
+        #[account(mut, signer)] target_account: AccountWithMetadata,
+        value: u64,
+    ) -> SpelResult {
+        Ok(SpelOutput::states_only(poe_program::update::update(
+            target_account,
+            value,
+        )))
+    }
 }

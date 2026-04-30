@@ -3,3 +3,4 @@
 pub use poe_core as core;
 
 pub mod store;
+pub mod update;

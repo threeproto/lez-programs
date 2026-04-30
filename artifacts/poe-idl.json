@@ -18,6 +18,23 @@
           "type": "u64"
         }
       ]
+    },
+    {
+      "name": "update",
+      "accounts": [
+        {
+          "name": "target_account",
+          "writable": true,
+          "signer": true,
+          "init": false
+        }
+      ],
+      "args": [
+        {
+          "name": "value",
+          "type": "u64"
+        }
+      ]
     }
   ],
   "instruction_type": "poe_core::Instruction"
